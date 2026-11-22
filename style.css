@@ -1,0 +1,398 @@
+
+/* =========================
+   1. GENERAL STYLING
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #f5f7fc;
+    color: #263248;
+    line-height: 1.7;
+}
+
+/* =========================
+   2. HEADER
+========================= */
+
+header {
+    background: linear-gradient(135deg, #172554, #2563eb);
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+header h1 {
+    font-size: 38px;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+header p {
+    color: #dbeafe;
+    font-size: 16px;
+}
+
+/* =========================
+   3. NAVIGATION
+========================= */
+
+nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 35px;
+    background-color: white;
+    padding: 17px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav a {
+    color: #172554;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #2563eb;
+}
+
+/* =========================
+   4. MAIN LAYOUT
+========================= */
+
+main {
+    max-width: 1250px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 25px;
+    padding: 35px 20px;
+}
+
+.content-area {
+    min-width: 0;
+}
+
+/* =========================
+   5. SECTIONS
+========================= */
+
+section {
+    background-color: white;
+    padding: 28px;
+    margin-bottom: 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+}
+
+section h2 {
+    color: #172554;
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+section p {
+    color: #64748b;
+}
+
+/* =========================
+   6. WELCOME SECTION
+========================= */
+
+.welcome {
+    background: linear-gradient(135deg, #dbeafe, #eff6ff);
+    padding: 55px 35px;
+    border-left: 5px solid #2563eb;
+}
+
+.welcome h2 {
+    font-size: 32px;
+    color: #172554;
+}
+
+.welcome p {
+    font-size: 17px;
+    max-width: 650px;
+}
+
+/* =========================
+   7. COURSE CARDS
+========================= */
+
+.course-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.course-card {
+    flex: 1 1 200px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+    padding: 12px;
+    transition: 0.3s;
+}
+
+.course-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 25px rgba(37,99,235,0.12);
+}
+
+.course-card img {
+    width: 100%;
+    height: 165px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.course-card h3 {
+    color: #172554;
+    margin: 12px 0 5px;
+}
+
+.course-card p {
+    font-size: 14px;
+    min-height: 55px;
+}
+
+.course-card a {
+    display: inline-block;
+    background-color: #2563eb;
+    color: white;
+    text-decoration: none;
+    padding: 9px 15px;
+    margin-top: 12px;
+    border-radius: 7px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.course-card a:hover {
+    background-color: #172554;
+}
+
+/* =========================
+   8. STUDY MATERIALS
+========================= */
+
+section ul {
+    padding-left: 25px;
+    line-height: 2.2;
+}
+
+section ul li {
+    color: #475569;
+}
+
+section a {
+    color: #2563eb;
+}
+
+section a:hover {
+    color: #172554;
+}
+
+/* =========================
+   9. TUTORIALS
+========================= */
+
+.tutorial-image {
+    width: 100%;
+    height: 270px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+figcaption {
+    color: #64748b;
+    font-size: 14px;
+    margin: 8px 0 20px;
+}
+
+video {
+    margin: 12px 0 20px;
+    border-radius: 10px;
+}
+
+audio {
+    width: 100%;
+    margin: 10px 0;
+}
+
+/* =========================
+   10. ANNOUNCEMENTS
+========================= */
+
+#announcements article {
+    background-color: #f8fafc;
+    border-left: 4px solid #2563eb;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 7px;
+}
+
+#announcements h3 {
+    color: #172554;
+    margin-bottom: 5px;
+}
+
+/* =========================
+   11. SIDEBAR
+========================= */
+
+aside {
+    background-color: white;
+    padding: 25px;
+    border-radius: 14px;
+    height: fit-content;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+}
+
+aside h2 {
+    color: #172554;
+    font-size: 22px;
+}
+
+aside h3 {
+    color: #2563eb;
+    margin-top: 22px;
+    margin-bottom: 10px;
+}
+
+aside ul {
+    padding-left: 20px;
+    line-height: 2.1;
+}
+
+aside a {
+    color: #475569;
+    text-decoration: none;
+}
+
+aside a:hover {
+    color: #2563eb;
+}
+
+/* =========================
+   12. FOOTER
+========================= */
+
+footer {
+    background-color: #172554;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 20px;
+}
+
+/* =========================
+   13. TABLET RESPONSIVE
+========================= */
+
+@media screen and (max-width: 900px) {
+
+    main {
+        grid-template-columns: 1fr;
+    }
+
+    aside {
+        margin-bottom: 20px;
+    }
+
+    .course-card {
+        flex: 1 1 40%;
+    }
+}
+
+/* =========================
+   14. MOBILE RESPONSIVE
+========================= */
+
+@media screen and (max-width: 600px) {
+
+    header h1 {
+        font-size: 30px;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 10px;
+        position: static;
+    }
+
+    main {
+        padding: 18px 12px;
+    }
+
+    section {
+        padding: 18px;
+    }
+
+    .welcome {
+        padding: 30px 20px;
+    }
+
+    .welcome h2 {
+        font-size: 25px;
+    }
+
+    .course-container {
+        flex-direction: column;
+    }
+
+    .course-card {
+        width: 100%;
+    }
+
+    .tutorial-image {
+        height: 180px;
+    }
+}
+
+/* Course cards horizontal layout */
+
+.course-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 20px;
+    flex-wrap: nowrap;
+    width: 100%;
+}
+
+.course-card {
+    flex: 1;
+    min-width: 0;
+    background-color: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.course-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+}
