@@ -1,7 +1,4 @@
-
-/* =========================
-   1. GENERAL STYLING
-========================= */
+/*GENERAL STYLING*/
 
 * {
     margin: 0;
@@ -20,9 +17,7 @@ body {
     line-height: 1.7;
 }
 
-/* =========================
-   2. HEADER
-========================= */
+/*HEADER*/
 
 header {
     background: linear-gradient(135deg, #172554, #2563eb);
@@ -42,9 +37,7 @@ header p {
     font-size: 16px;
 }
 
-/* =========================
-   3. NAVIGATION
-========================= */
+/*NAVIGATION*/
 
 nav {
     display: flex;
@@ -54,7 +47,6 @@ nav {
     gap: 35px;
     background-color: white;
     padding: 17px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
     position: sticky;
     top: 0;
     z-index: 100;
@@ -71,9 +63,7 @@ nav a:hover {
     color: #2563eb;
 }
 
-/* =========================
-   4. MAIN LAYOUT
-========================= */
+/*MAIN LAYOUT*/
 
 main {
     max-width: 1250px;
@@ -88,16 +78,13 @@ main {
     min-width: 0;
 }
 
-/* =========================
-   5. SECTIONS
-========================= */
+/*SECTIONS*/
 
 section {
     background-color: white;
     padding: 28px;
     margin-bottom: 25px;
     border-radius: 14px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
 }
 
 section h2 {
@@ -110,9 +97,7 @@ section p {
     color: #64748b;
 }
 
-/* =========================
-   6. WELCOME SECTION
-========================= */
+/*WELCOME SECTION*/
 
 .welcome {
     background: linear-gradient(135deg, #dbeafe, #eff6ff);
@@ -130,9 +115,7 @@ section p {
     max-width: 650px;
 }
 
-/* =========================
-   7. COURSE CARDS
-========================= */
+/*COURSE CARDS*/
 
 .course-container {
     display: flex;
@@ -191,9 +174,7 @@ section p {
     background-color: #172554;
 }
 
-/* =========================
-   8. STUDY MATERIALS
-========================= */
+/*STUDY MATERIALS*/
 
 section ul {
     padding-left: 25px;
@@ -212,9 +193,7 @@ section a:hover {
     color: #172554;
 }
 
-/* =========================
-   9. TUTORIALS
-========================= */
+/*TUTORIALS*/
 
 .tutorial-image {
     width: 100%;
@@ -239,9 +218,7 @@ audio {
     margin: 10px 0;
 }
 
-/* =========================
-   10. ANNOUNCEMENTS
-========================= */
+/*ANNOUNCEMENTS*/
 
 #announcements article {
     background-color: #f8fafc;
@@ -256,16 +233,13 @@ audio {
     margin-bottom: 5px;
 }
 
-/* =========================
-   11. SIDEBAR
-========================= */
+/*SIDEBAR*/
 
 aside {
     background-color: white;
     padding: 25px;
     border-radius: 14px;
     height: fit-content;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
 }
 
 aside h2 {
@@ -293,9 +267,7 @@ aside a:hover {
     color: #2563eb;
 }
 
-/* =========================
-   12. FOOTER
-========================= */
+/*FOOTER*/
 
 footer {
     background-color: #172554;
@@ -305,9 +277,7 @@ footer {
     margin-top: 20px;
 }
 
-/* =========================
-   13. TABLET RESPONSIVE
-========================= */
+/*TABLET RESPONSIVE*/
 
 @media screen and (max-width: 900px) {
 
@@ -324,9 +294,7 @@ footer {
     }
 }
 
-/* =========================
-   14. MOBILE RESPONSIVE
-========================= */
+/*MOBILE RESPONSIVE*/
 
 @media screen and (max-width: 600px) {
 
