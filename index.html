@@ -1,0 +1,444 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EduSpace - Student Learning Platform</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>EduSpace</h1>
+        <p>Your Gateway to Smart Learning</p>
+    </header>
+
+
+    <!-- NAVIGATION -->
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#courses">Courses</a>
+        <a href="#materials">Study Materials</a>
+        <a href="#tutorials">Tutorials</a>
+        <a href="#announcements">Announcements</a>
+    </nav>
+    
+    <!-- SEARCH BAR -->
+    <div class="search-section">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search courses and study materials..."
+        >
+
+        <button type="button" onclick="searchContent()">
+            Search
+        </button>
+
+    </div>
+
+
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+        <div class="content-area">
+
+            <!-- HOME SECTION -->
+            <section id="home" class="welcome">
+
+                <h2>Welcome to EduSpace!</h2>
+
+                <p>
+                    Your journey towards better learning starts here.
+                    Explore courses, download study materials and
+                    improve your skills.
+                </p>
+
+            </section>
+
+
+            <!-- COURSES SECTION -->
+            <section id="courses">
+
+                <h2>Popular Courses</h2>
+
+                <div class="course-container">
+
+                    <article class="course-card">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=500"
+                            alt="Student learning web development">
+
+                        <div class="course-content">
+
+                            <h3>Web Development</h3>
+
+                            <p>
+                                Learn HTML, CSS and website development.
+                            </p>
+
+                            <a href="https://www.w3schools.com/html/"
+                               target="_blank">
+                                Explore Course
+                            </a>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="course-card">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=500"
+                            alt="Computer technology and electronics">
+
+                        <div class="course-content">
+
+                            <h3>Computer Science</h3>
+
+                            <p>
+                                Understand programming and computer systems.
+                            </p>
+
+                            <a href="https://www.geeksforgeeks.org/"
+                               target="_blank">
+                                Explore Course
+                            </a>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="course-card">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=500"
+                            alt="Programming code on computer">
+
+                        <div class="course-content">
+
+                            <h3>Programming</h3>
+
+                            <p>
+                                Develop your coding and problem-solving skills.
+                            </p>
+
+                            <a href="https://www.python.org/about/gettingstarted/"
+                               target="_blank">
+                                Explore Course
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- STUDY MATERIALS SECTION -->
+            <section id="materials">
+
+                <h2>Study Materials</h2>
+
+                <p>
+                    Explore useful learning resources and improve your knowledge.
+                </p>
+
+                <div class="material-container">
+
+                    <article class="material-card">
+                        <div class="material-icon">🌐</div>
+                        <h3>HTML</h3>
+                        <p>Learn webpage structure, elements, links and forms.</p>
+                        <a href="https://www.w3schools.com/html/" target="_blank">
+                            Explore Notes
+                        </a>
+                    </article>
+
+                    <article class="material-card">
+                        <div class="material-icon">🎨</div>
+                        <h3>CSS</h3>
+                        <p>Learn website styling, colours, layouts and design.</p>
+                        <a href="https://www.w3schools.com/css/" target="_blank">
+                            Explore Notes
+                        </a>
+                    </article>
+
+                    <article class="material-card">
+                        <div class="material-icon">🐍</div>
+                        <h3>Python</h3>
+                        <p>Understand programming concepts and Python basics.</p>
+                        <a href="https://www.w3schools.com/python/" target="_blank">
+                            Explore Notes
+                        </a>
+                    </article>
+
+                    <article class="material-card">
+                        <div class="material-icon">🗄️</div>
+                        <h3>Database Management</h3>
+                        <p>Learn databases, SQL queries and data management.</p>
+                        <a href="https://www.geeksforgeeks.org/dbms/" target="_blank">
+                            Explore Notes
+                        </a>
+                    </article>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- TUTORIALS SECTION -->
+            <section id="tutorials">
+
+                <h2>Learning Tutorials</h2>
+
+                <figure>
+
+                    <img
+                        class="tutorial-image"
+                        src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=900"
+                        alt="Laptop displaying web development code">
+
+                    <figcaption>
+                        Learn programming through practical tutorials.
+                    </figcaption>
+
+                </figure>
+
+
+                <!-- VIDEO TUTORIALS -->
+                <h3 class="sub-heading">Video Tutorials</h3>
+
+                <p>
+                    Watch these video lessons to learn HTML and CSS
+                    step by step.
+                </p>
+
+
+                <div class="video-card-container">
+
+                    <!-- HTML VIDEO CARD -->
+                    <article class="video-card">
+
+                        <iframe
+                            src="https://www.youtube.com/embed/kUMe1FH4CHE"
+                            title="HTML Full Course"
+                            allowfullscreen>
+                        </iframe>
+
+                        <div class="video-card-content">
+
+                            <h3>HTML Full Course</h3>
+
+                            <p>
+                                Learn HTML basics, elements, headings,
+                                paragraphs, links, images and forms.
+                            </p>
+
+                            <a href="https://www.w3schools.com/html/"
+                               target="_blank">
+                                Learn HTML
+                            </a>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- CSS VIDEO CARD -->
+                    <article class="video-card">
+
+                        <iframe
+                            src="https://www.youtube.com/embed/1Rs2ND1ryYc"
+                            title="CSS Full Course"
+                            allowfullscreen>
+                        </iframe>
+
+                        <div class="video-card-content">
+
+                            <h3>CSS Full Course</h3>
+
+                            <p>
+                                Learn CSS styling, colours, fonts,
+                                layouts and responsive design.
+                            </p>
+
+                            <a href="https://www.w3schools.com/css/"
+                               target="_blank">
+                                Learn CSS
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+                <!-- AUDIO LEARNING -->
+                <h3 class="sub-heading">Audio Learning</h3>
+
+                <p>
+                    Listen to educational audio while studying or
+                    revising important concepts.
+                </p>
+
+
+                <div class="audio-container">
+
+                    <h4>Sample Audio Learning</h4>
+
+                    <p>
+                        Listen to this sample audio using the audio player.
+                    </p>
+
+                    <audio controls>
+
+                        <source
+                            src="https://www.w3schools.com/html/horse.mp3"
+                            type="audio/mpeg">
+
+                        Your browser does not support audio.
+
+                    </audio>
+
+                    <p class="audio-note">
+                        Sample audio for demonstrating the HTML audio element.
+                    </p>
+
+                </div>
+
+
+                <div class="audio-container">
+
+                    <h4>Programming Podcasts</h4>
+
+                    <p>
+                        Explore educational podcasts and technology
+                        discussions to improve your knowledge.
+                    </p>
+
+                    <a href="https://www.freecodecamp.org/news/tag/podcast/"
+                       target="_blank">
+                        Explore Programming Podcasts
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- ANNOUNCEMENTS SECTION -->
+            <section id="announcements">
+
+                <h2>Latest Announcements</h2>
+
+                <article class="announcement-card">
+
+                    <h3>New Learning Resources Available</h3>
+
+                    <p>
+                        Explore our newly added programming tutorials.
+                    </p>
+
+                </article>
+
+
+                <article class="announcement-card">
+
+                    <h3>Upcoming Study Sessions</h3>
+
+                    <p>
+                        Prepare for your upcoming assessments with EduSpace.
+                    </p>
+
+                </article>
+
+            </section>
+
+        </div>
+
+
+        <!-- SIDEBAR -->
+        <aside>
+
+            <h2>Quick Information</h2>
+
+
+            <h3>Study Tips</h3>
+
+            <ul>
+
+                <li>Make a daily study plan.</li>
+
+                <li>Practice coding regularly.</li>
+
+                <li>Take short breaks.</li>
+
+                <li>Revise your notes.</li>
+
+            </ul>
+
+
+            <h3>Useful Websites</h3>
+
+            <ul>
+
+                <li>
+                    <a href="https://www.w3schools.com/"
+                       target="_blank">
+                        W3Schools
+                    </a>
+                </li>
+
+                <li>
+                    <a href="https://www.coursera.org/"
+                       target="_blank">
+                        Coursera
+                    </a>
+                </li>
+
+                <li>
+                    <a href="https://www.khanacademy.org/"
+                       target="_blank">
+                        Khan Academy
+                    </a>
+                </li>
+
+            </ul>
+
+        </aside>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>
+            &copy; 2026 EduSpace. All Rights Reserved.
+        </p>
+
+        <p>
+            Learn Today, Lead Tomorrow!
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
