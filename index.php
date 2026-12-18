@@ -1,4 +1,3 @@
-
 <?php
 
 // ======================================
@@ -31,7 +30,129 @@ $courses = $stmt->fetchAll();
 
 
 // ======================================
-// 2. FETCH RESOURCES FROM DATABASE
+// 2. SEARCH, FILTER AND PAGINATION
+// ======================================
+
+// Search input
+$search = trim($_GET['q'] ?? '');
+
+// Course filter
+$courseId = filter_var(
+    $_GET['course'] ?? '',
+    FILTER_VALIDATE_INT
+);
+
+// Current page
+$page = max(1, (int) ($_GET['page'] ?? 1));
+
+// Resources per page
+$perPage = 2;
+
+// Build SQL conditions
+$where = [];
+$params = [];
+
+
+// Search by resource title
+if ($search !== '') {
+
+    $where[] = 'r.ResourceTitle LIKE :search';
+
+    $params['search'] = '%' . $search . '%';
+
+}
+
+
+// Filter by course
+if ($courseId !== false && $courseId > 0) {
+
+    $where[] = 'r.CourseID = :course';
+
+    $params['course'] = $courseId;
+
+}
+
+
+// Prepare WHERE clause
+$whereSql = $where
+    ? ' WHERE ' . implode(' AND ', $where)
+    : '';
+
+$fromSql = '
+    FROM Resource r
+    INNER JOIN Course c
+    ON r.CourseID = c.CourseID
+';
+
+
+// ======================================
+// 3. COUNT FILTERED RESOURCES
+// ======================================
+
+$count = $pdo->prepare(
+    'SELECT COUNT(*)' . $fromSql . $whereSql
+);
+
+$count->execute($params);
+
+$totalRecords = (int) $count->fetchColumn();
+
+
+// Calculate total pages
+$totalPages = max(
+    1,
+    (int) ceil($totalRecords / $perPage)
+);
+
+
+// Keep current page valid
+$page = min($page, $totalPages);
+
+$offset = ($page - 1) * $perPage;
+
+
+// ======================================
+// 4. FETCH PAGINATED RESOURCES
+// ======================================
+
+$sql = '
+    SELECT
+        r.ResourceID,
+        r.CourseID,
+        r.ResourceTitle AS Title,
+        r.ResourceDescription AS Description,
+        r.ResourceType,
+        r.ResourceLink,
+        r.ThumbnailFile,
+        c.CourseName
+' . $fromSql . $whereSql . '
+    ORDER BY r.ResourceID DESC
+    LIMIT :limit OFFSET :offset
+';
+
+$stmt = $pdo->prepare($sql);
+
+
+// Bind search and course parameters
+foreach ($params as $key => $value) {
+
+    $stmt->bindValue(':' . $key, $value);
+
+}
+
+
+// Bind pagination values
+$stmt->bindValue(':limit', $perPage, PDO::PARAM_INT);
+
+$stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
+
+$stmt->execute();
+
+$resources = $stmt->fetchAll();
+
+
+// ======================================
+// 5. FETCH ALL RESOURCES FOR MANAGEMENT
 // ======================================
 
 $stmt = $pdo->prepare(
@@ -52,11 +173,22 @@ $stmt = $pdo->prepare(
 
 $stmt->execute();
 
-$resources = $stmt->fetchAll();
+$allResources = $stmt->fetchAll();
 
 
 // ======================================
-// 3. CALCULATE TOTAL STUDY WEEKS
+// 6. FETCH COURSES FOR FILTER DROPDOWN
+// ======================================
+
+$filterCourses = $pdo->query(
+    'SELECT CourseID, CourseName
+     FROM Course
+     ORDER BY CourseName'
+)->fetchAll();
+
+
+// ======================================
+// 7. CALCULATE TOTAL STUDY WEEKS
 // ======================================
 
 $totalWeeks = 0;
@@ -69,7 +201,7 @@ foreach ($courses as $course) {
 
 
 // ======================================
-// 4. COURSE SUMMARIES
+// 8. COURSE SUMMARIES
 // ======================================
 
 $courseSummaries = [];
@@ -178,8 +310,6 @@ foreach ($courses as $course) {
             </p>
 
 
-            <!-- ADD RESOURCE BUTTON -->
-
             <p>
 
                 <a href="add.php">
@@ -192,7 +322,7 @@ foreach ($courses as $course) {
             <h3>Existing Resources</h3>
 
 
-            <?php if (empty($resources)): ?>
+            <?php if (empty($allResources)): ?>
 
                 <p>No resources available.</p>
 
@@ -219,7 +349,7 @@ foreach ($courses as $course) {
 
                     <tbody>
 
-                        <?php foreach ($resources as $row): ?>
+                        <?php foreach ($allResources as $row): ?>
 
                             <tr>
 
@@ -243,8 +373,13 @@ foreach ($courses as $course) {
                                     <a href="edit.php?id=<?= (int) $row['ResourceID'] ?>">
                                         Edit / Update
                                     </a>
-                                    <form action="delete.php" method="POST"
-                                          onsubmit="return confirm('Are you sure you want to delete this resource?');">
+
+
+                                    <form
+                                        action="delete.php"
+                                        method="POST"
+                                        onsubmit="return confirm('Are you sure you want to delete this resource?');"
+                                    >
 
                                         <input
                                             type="hidden"
@@ -252,7 +387,9 @@ foreach ($courses as $course) {
                                             value="<?= (int) $row['ResourceID'] ?>"
                                         >
 
-                                        <button type="submit">Delete</button>
+                                        <button type="submit">
+                                            Delete
+                                        </button>
 
                                     </form>
 
@@ -403,14 +540,72 @@ foreach ($courses as $course) {
         <section id="materials">
 
             <h2>Study Materials</h2>
+        
+            <!-- SEARCH AND FILTER FORM -->
 
+            <div style="background: #eff6ff; padding: 20px; margin: 20px 0; border-radius: 10px;">
+
+            <h3>Search and Filter Resources</h3>
+
+            <form method="GET" action="index.php">
+
+                <p>
+                    <label for="q">Search Resources:</label>
+                </p>
+
+                <input
+                    type="text"
+                    id="q"
+                    name="q"
+                    placeholder="Enter resource title..."
+                    value="<?= htmlspecialchars($search) ?>"
+                    style="padding: 10px; width: 100%; margin-bottom: 15px;"
+                >
+
+                <p>
+                    <label for="course">Filter by Course:</label>
+                </p>
+
+                <select
+                    id="course"
+                    name="course"
+                    style="padding: 10px; width: 100%; margin-bottom: 15px;"
+                >
+
+                    <option value="">All Courses</option>
+
+                    <?php foreach ($filterCourses as $fc): ?>
+
+                        <option
+                            value="<?= (int) $fc['CourseID'] ?>"
+                            <?= (string) $fc['CourseID'] === (string) $courseId ? 'selected' : '' ?>
+                        >
+                            <?= htmlspecialchars($fc['CourseName']) ?>
+                        </option>
+
+                    <?php endforeach; ?>
+
+                </select>
+
+                <button type="submit">Search</button>
+
+                <a href="index.php#materials">Clear Filters</a>
+
+            </form>
+
+        </div>
+
+
+            <!-- RESOURCE CARDS -->
 
             <div class="course-container">
 
 
                 <?php if (empty($resources)): ?>
 
-                    <p>No study materials found.</p>
+                    <p>
+                        No study materials found matching your search.
+                    </p>
 
                 <?php endif; ?>
 
@@ -423,7 +618,7 @@ foreach ($courses as $course) {
                         <?php if (!empty($row['ThumbnailFile'])): ?>
 
                             <img
-                                src="uploads/<?= rawurlencode($row['ThumbnailFile']) ?>"
+                                src="uploads/<?= rawurlencode(basename($row['ThumbnailFile'])) ?>"
                                 alt="<?= htmlspecialchars($row['Title']) ?>"
                             >
 
@@ -476,6 +671,49 @@ foreach ($courses as $course) {
 
 
             </div>
+
+
+
+            <!-- PAGINATION -->
+
+            <?php if ($totalPages > 1): ?>
+
+                <div class="pagination">
+
+
+                    <?php if ($page > 1): ?>
+
+                        <a href="?q=<?= urlencode($search) ?>&course=<?= urlencode((string) ($_GET['course'] ?? '')) ?>&page=<?= $page - 1 ?>#materials">
+
+                            Previous
+
+                        </a>
+
+                    <?php endif; ?>
+
+
+                    <span>
+
+                        Page <?= $page ?> of <?= $totalPages ?>
+
+                    </span>
+
+
+                    <?php if ($page < $totalPages): ?>
+
+                        <a href="?q=<?= urlencode($search) ?>&course=<?= urlencode((string) ($_GET['course'] ?? '')) ?>&page=<?= $page + 1 ?>#materials">
+
+                            Next
+
+                        </a>
+
+                    <?php endif; ?>
+
+
+                </div>
+
+            <?php endif; ?>
+
 
         </section>
 

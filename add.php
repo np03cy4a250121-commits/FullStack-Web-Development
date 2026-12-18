@@ -18,25 +18,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $description = trim($_POST['description'] ?? '');
     $type = trim($_POST['type'] ?? '');
     $link = trim($_POST['link'] ?? '');
+
     $courseId = filter_var(
         $_POST['course_id'] ?? '',
         FILTER_VALIDATE_INT
     );
 
 
-    // Validate title (VARCHAR 150)
+    // Validate title
     if ($title === '' || mb_strlen($title) > 150) {
         $errors[] = 'Title is required and must not exceed 150 characters.';
     }
 
 
-    // Validate resource type (VARCHAR 50)
+    // Validate resource type
     if (mb_strlen($type) > 50) {
         $errors[] = 'Resource type must not exceed 50 characters.';
     }
 
 
-    // Validate resource link (VARCHAR 255)
+    // Validate resource link
     if (mb_strlen($link) > 255) {
         $errors[] = 'Resource link must not exceed 255 characters.';
     }
@@ -58,34 +59,117 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!$check->fetchColumn()) {
             $errors[] = 'Please choose an existing course.';
         }
-
     }
 
 
-    // Insert resource if no errors
+    // Secure image upload settings
+    $maxSize = 2 * 1024 * 1024; // 2 MB
+
+    $allowed = [
+        'image/jpeg' => 'jpg',
+        'image/png' => 'png',
+        'image/webp' => 'webp'
+    ];
+
+    $thumbnailFile = null;
+    $uploadedPath = null;
+    $mime = null;
+
+    $file = $_FILES['file'] ?? null;
+
+
+    // 1. Validate the uploaded file
+    if ($file !== null && $file['error'] !== UPLOAD_ERR_NO_FILE) {
+
+        if ($file['error'] !== UPLOAD_ERR_OK) {
+
+            $errors[] = 'The upload failed. Please try again.';
+
+        } elseif ($file['size'] > $maxSize) {
+
+            $errors[] = 'File is too large (maximum 2 MB).';
+
+        } else {
+
+            $finfo = new finfo(FILEINFO_MIME_TYPE);
+
+            $mime = $finfo->file($file['tmp_name']);
+
+            if (!isset($allowed[$mime])) {
+
+                $errors[] = 'Only JPG, PNG or WEBP images are allowed.';
+
+                $mime = null;
+            }
+        }
+    }
+
+
+    // 2. Move the image only when validation succeeds
+    if (!$errors && $mime !== null) {
+
+        $uploadDirectory = __DIR__ . '/uploads/';
+
+        if (!is_dir($uploadDirectory) || !is_writable($uploadDirectory)) {
+
+            $errors[] = 'The upload directory is unavailable.';
+
+        } else {
+
+            $thumbnailFile = bin2hex(random_bytes(16))
+                . '.' . $allowed[$mime];
+
+            $uploadedPath = $uploadDirectory . $thumbnailFile;
+
+            if (!move_uploaded_file($file['tmp_name'], $uploadedPath)) {
+
+                $errors[] = 'The image could not be saved.';
+
+                $thumbnailFile = null;
+                $uploadedPath = null;
+            }
+        }
+    }
+
+
+    // 3. Save resource details into database
     if (!$errors) {
 
-        $stmt = $pdo->prepare(
-            'INSERT INTO Resource
-            (CourseID, ResourceTitle, ResourceDescription,
-             ResourceType, ResourceLink, ThumbnailFile)
-            VALUES
-            (:course, :title, :description, :type, :link, NULL)'
-        );
+        try {
 
-        $stmt->execute([
-            'course' => $courseId,
-            'title' => $title,
-            'description' => $description,
-            'type' => $type,
-            'link' => $link
-        ]);
+            $stmt = $pdo->prepare(
+                'INSERT INTO Resource
+                (CourseID, ResourceTitle, ResourceDescription,
+                 ResourceType, ResourceLink, ThumbnailFile)
+                VALUES
+                (:course, :title, :description, :type, :link, :thumbnail)'
+            );
 
-        header('Location: index.php');
-        exit;
+            $stmt->execute([
+                'course' => $courseId,
+                'title' => $title,
+                'description' => $description,
+                'type' => $type,
+                'link' => $link,
+                'thumbnail' => $thumbnailFile
+            ]);
 
+            header('Location: index.php');
+            exit;
+
+        } catch (PDOException $e) {
+
+            // Remove uploaded file if database insertion fails
+            if ($uploadedPath !== null && is_file($uploadedPath)) {
+
+                unlink($uploadedPath);
+            }
+
+            error_log($e->getMessage());
+
+            $errors[] = 'The record could not be saved. Please try again.';
+        }
     }
-
 }
 
 
@@ -160,7 +244,7 @@ $courses = $pdo->query(
                 <?php endif; ?>
 
 
-                <form method="post">
+                <form method="POST" enctype="multipart/form-data">
 
                     <label for="title">Resource Title</label>
 
@@ -224,6 +308,20 @@ $courses = $pdo->query(
                         <?php endforeach; ?>
 
                     </select>
+
+
+                    <!-- Secure Image Upload -->
+
+                    <label for="file">
+                        Image (JPG, PNG or WEBP, maximum 2 MB)
+                    </label>
+
+                    <input
+                        type="file"
+                        id="file"
+                        name="file"
+                        accept="image/jpeg,image/png,image/webp"
+                    >
 
 
                     <button type="submit">
