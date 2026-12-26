@@ -1,16 +1,9 @@
 <?php
 
-// ======================================
-// DATABASE CONNECTION
-// ======================================
-
+require_once __DIR__ . '/session_config.php';
 require __DIR__ . '/connect.php';
 require_once __DIR__ . '/function.php';
 
-
-// ======================================
-// 1. FETCH COURSES FROM DATABASE
-// ======================================
 
 $stmt = $pdo->prepare(
     'SELECT
@@ -28,12 +21,6 @@ $stmt->execute();
 
 $courses = $stmt->fetchAll();
 
-
-// ======================================
-// 2. SEARCH, FILTER AND PAGINATION
-// ======================================
-
-// Search input
 $search = trim($_GET['q'] ?? '');
 
 // Course filter
@@ -85,10 +72,6 @@ $fromSql = '
 ';
 
 
-// ======================================
-// 3. COUNT FILTERED RESOURCES
-// ======================================
-
 $count = $pdo->prepare(
     'SELECT COUNT(*)' . $fromSql . $whereSql
 );
@@ -109,11 +92,6 @@ $totalPages = max(
 $page = min($page, $totalPages);
 
 $offset = ($page - 1) * $perPage;
-
-
-// ======================================
-// 4. FETCH PAGINATED RESOURCES
-// ======================================
 
 $sql = '
     SELECT
@@ -150,11 +128,6 @@ $stmt->execute();
 
 $resources = $stmt->fetchAll();
 
-
-// ======================================
-// 5. FETCH ALL RESOURCES FOR MANAGEMENT
-// ======================================
-
 $stmt = $pdo->prepare(
     'SELECT
         r.ResourceID,
@@ -176,20 +149,12 @@ $stmt->execute();
 $allResources = $stmt->fetchAll();
 
 
-// ======================================
-// 6. FETCH COURSES FOR FILTER DROPDOWN
-// ======================================
-
 $filterCourses = $pdo->query(
     'SELECT CourseID, CourseName
      FROM Course
      ORDER BY CourseName'
 )->fetchAll();
 
-
-// ======================================
-// 7. CALCULATE TOTAL STUDY WEEKS
-// ======================================
 
 $totalWeeks = 0;
 
@@ -198,11 +163,6 @@ foreach ($courses as $course) {
     $totalWeeks += (int) ($course['DurationWeeks'] ?? 0);
 
 }
-
-
-// ======================================
-// 8. COURSE SUMMARIES
-// ======================================
 
 $courseSummaries = [];
 
@@ -237,10 +197,6 @@ foreach ($courses as $course) {
 <body>
 
 
-<!-- ======================================
-     HEADER
-====================================== -->
-
 <header>
 
     <h1>EduSpace</h1>
@@ -250,9 +206,6 @@ foreach ($courses as $course) {
 </header>
 
 
-<!-- ======================================
-     NAVIGATION
-====================================== -->
 
 <nav>
 
@@ -268,12 +221,26 @@ foreach ($courses as $course) {
 
     <a href="#announcements">Announcements</a>
 
+    <?php if (isset($_SESSION['user_id'])): ?>
+
+        <span>
+            Welcome, <?= htmlspecialchars($_SESSION['username']) ?>
+        </span>
+
+        <a href="logout.php">Logout</a>
+
+    <?php else: ?>
+
+        <a href="login.php">Login</a>
+
+        <a href="register.php">Register</a>
+
+    <?php endif; ?>
+    
+
 </nav>
 
 
-<!-- ======================================
-     MAIN CONTENT
-====================================== -->
 
 <main>
 
@@ -296,10 +263,7 @@ foreach ($courses as $course) {
 
 
 
-        <!-- ======================================
-             RESOURCE MANAGEMENT
-        ====================================== -->
-
+    
         <section id="resource-management">
 
             <h2>Manage Study Resources</h2>
@@ -409,9 +373,7 @@ foreach ($courses as $course) {
 
 
 
-        <!-- ======================================
-             POPULAR COURSES
-        ====================================== -->
+        
 
         <section id="courses">
 
@@ -479,12 +441,6 @@ foreach ($courses as $course) {
 
         </section>
 
-
-
-        <!-- ======================================
-             COURSE AT A GLANCE
-        ====================================== -->
-
         <section id="course-glance">
 
             <h2>Course at a Glance</h2>
@@ -513,10 +469,6 @@ foreach ($courses as $course) {
 
 
 
-        <!-- ======================================
-             TOTAL STUDY TIME
-        ====================================== -->
-
         <section id="total-study-time">
 
             <h2>Total Study Time</h2>
@@ -531,11 +483,6 @@ foreach ($courses as $course) {
 
         </section>
 
-
-
-        <!-- ======================================
-             STUDY MATERIALS
-        ====================================== -->
 
         <section id="materials">
 
@@ -718,11 +665,6 @@ foreach ($courses as $course) {
         </section>
 
 
-
-        <!-- ======================================
-             TUTORIALS
-        ====================================== -->
-
         <section id="tutorials">
 
             <h2>Learning Tutorials</h2>
@@ -777,9 +719,6 @@ foreach ($courses as $course) {
 
 
 
-        <!-- ======================================
-             ANNOUNCEMENTS
-        ====================================== -->
 
         <section id="announcements">
 
@@ -813,11 +752,6 @@ foreach ($courses as $course) {
 
     </div>
 
-
-
-    <!-- ======================================
-         SIDEBAR
-    ====================================== -->
 
     <aside>
 
@@ -870,12 +804,6 @@ foreach ($courses as $course) {
 
 
 </main>
-
-
-
-<!-- ======================================
-     FOOTER
-====================================== -->
 
 <footer>
 

@@ -1,6 +1,7 @@
 <?php
 
 require __DIR__ . '/connect.php';
+require 'session_config.php';
 
 // Only allow POST requests
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
